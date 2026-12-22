@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.12.3">
+<meta name="generator" content="quarto-1.12.4">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -100,14 +100,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-7749293871c339a7c6910f03739b02b3.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-837c7d2894064223c5fe8cd064444c41.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-657ef4a57065a7712c3834c3aa131494.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-837c7d2894064223c5fe8cd064444c41.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2f4287910712a3e353d8894bffc53e46.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-9833fc7c8507d0d6431f8e67d9de2082.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2f4287910712a3e353d8894bffc53e46.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-cba7df458dd76d00bb75c2e3ea01b31b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-4b7a3651a0c15008b56ff6b437d29ce5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-cba7df458dd76d00bb75c2e3ea01b31b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -277,14 +277,24 @@ window.Quarto = {
     const setStyleSentinel = (alternate) => {
       const value = alternate ? "alternate" : "default";
       if (!isFileUrl()) {
-        window.localStorage.setItem("quarto-color-scheme", value);
+        try {
+          window.localStorage.setItem("quarto-color-scheme", value);
+        } catch (e) {
+          // The browser blocks site storage: keep the choice for this page view.
+          localAlternateSentinel = value;
+        }
       } else {
         localAlternateSentinel = value;
       }
     }
     const getColorSchemeSentinel = () => {
       if (!isFileUrl()) {
-        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        let storageValue = null;
+        try {
+          storageValue = window.localStorage.getItem("quarto-color-scheme");
+        } catch (e) {
+          // The browser blocks site storage: use the in-memory value.
+        }
         return storageValue != null ? storageValue : localAlternateSentinel;
       } else {
         return localAlternateSentinel;
@@ -334,7 +344,13 @@ window.Quarto = {
       window.dispatchEvent(new Event('resize'));
     };
     queryPrefersDark.addEventListener("change", e => {
-      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+      let storedScheme = null;
+      try {
+        storedScheme = window.localStorage.getItem("quarto-color-scheme");
+      } catch (e) {
+        // The browser blocks site storage: nothing is stored.
+      }
+      if(storedScheme !== null)
         return;
       const alternate = e.matches
       toggleColorMode(alternate);
@@ -417,7 +433,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../book/03-python-basics.html" class="sidebar-item-text sidebar-link active">
+  <a href="../book/03-python-basics.html" class="sidebar-item-text sidebar-link active" aria-current="page">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Python Basics – Working with Data and Variables</span></span></a>
   </div>
 </li>
@@ -648,7 +664,7 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#try-it-before-we-start" id="toc-try-it-before-we-start" class="nav-link active" data-scroll-target="#try-it-before-we-start"><span class="header-section-number">3.1</span> Try It Before We Start!</a></li>
+  <li><a href="#try-it-before-we-start" id="toc-try-it-before-we-start" class="nav-link active" aria-current="location" data-scroll-target="#try-it-before-we-start"><span class="header-section-number">3.1</span> Try It Before We Start!</a></li>
   <li><a href="#python-data-types" id="toc-python-data-types" class="nav-link" data-scroll-target="#python-data-types"><span class="header-section-number">3.2</span> Python Data Types</a>
   <ul class="collapse">
   <li><a href="#numeric-types" id="toc-numeric-types" class="nav-link" data-scroll-target="#numeric-types">Numeric Types</a></li>
@@ -807,14 +823,14 @@ You'll turn 30 in 8 years.</code></pre>
 <div class="callout-body-container callout-body">
 <p>Sometimes, Python (like all programming languages) can give results that look a little… off. This usually happens because computers represent decimal numbers using floating-point approximation, which isn’t always exact.</p>
 <p>For example, you’d expect the following to equal <code>0.3</code> but instead…</p>
-<div id="1097c178" class="cell" data-execution_count="4">
+<div id="f4239d8d" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <pre><code>0.30000000000000004</code></pre>
 </div>
 </div>
 <p>This tiny difference is due to how numbers like 0.1 are stored in computer memory. It’s a common issue when doing calculations with decimal values, especially in financial or scientific applications. As we progress, you’ll learn best practices to handle imperfections like this. For now, you could just <code>round</code> it.</p>
-<div id="82b3b5e0" class="cell" data-execution_count="5">
+<div id="96a9710b" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">round</span>(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.1</span>, ndigits<span class="op">=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
 <pre><code>0.3</code></pre>
@@ -1072,12 +1088,12 @@ You'll turn 30 in 8 years.</code></pre>
 <section id="the-assignment-operator" class="level3">
 <h3 class="anchored" data-anchor-id="the-assignment-operator">The Assignment Operator: <code>=</code></h3>
 <p>To create a variable, we use the <strong>assignment operator</strong> (<code>=</code>). This tells Python to take the value on the right and assign it to the name on the left:</p>
-<div id="6cd78633" class="cell" data-execution_count="15">
+<div id="3b75f617" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>greeting <span class="op">=</span> <span class="st">"Hello, world!"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>This means - store the string <code>"Hello, world!"</code> in a variable called <code>greeting</code></p>
 <p>You can then reuse that variable:</p>
-<div id="6d047c5c" class="cell" data-execution_count="16">
+<div id="e8e3331a" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(greeting)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Hello, world!</code></pre>
@@ -1112,7 +1128,7 @@ You'll turn 30 in 8 years.</code></pre>
 <section id="reassigning-variables" class="level3">
 <h3 class="anchored" data-anchor-id="reassigning-variables">Reassigning Variables</h3>
 <p>Variables can change! When you assign a new value to an existing variable, it overwrites the old one:</p>
-<div id="06af895d" class="cell" data-execution_count="17">
+<div id="8257ca4d" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">5</span></span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> x <span class="op">+</span> <span class="dv">1</span>  <span class="co"># Now x is 6</span></span>
 <span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1512,7 +1528,20 @@ Met or exceeded goal: False</code></pre></li>
       }
       container.classList.add('quarto-color-scheme-toggle-container');
       container.appendChild(toggle);
-      window.document.body.appendChild(container);
+      // Keep focus and reading order aligned with the page layout: the skip
+      // link and any fixed site or notebook preview header come before the
+      // toggle.
+      const header = window.document.querySelector(
+        "body > #quarto-header, body > #quarto-embed-header",
+      );
+      const skipLink = window.document.querySelector("body > #quarto-skip-link");
+      if (header) {
+        header.after(container);
+      } else if (skipLink) {
+        skipLink.after(container);
+      } else {
+        window.document.body.prepend(container);
+      }
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1626,8 +1655,14 @@ Met or exceeded goal: False</code></pre></li>
           if (!link.classList.contains('no-external-icon')) {
           }
         }
-        if (opensNewContext(link)) {
-          describeNewWindow(link);
+      }
+      // Describe every link that opens a new tab, including the navigation
+      // links the selector above leaves without an external icon. Dropdown
+      // toggles open their menu instead of following the link.
+      var allLinks = (root || window.document).querySelectorAll('a[href]:not([data-bs-toggle="dropdown"])');
+      for (var j = 0; j < allLinks.length; j++) {
+        if (opensNewContext(allLinks[j])) {
+          describeNewWindow(allLinks[j]);
         }
       }
       };

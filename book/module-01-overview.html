@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.12.3">
+<meta name="generator" content="quarto-1.12.4">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -65,14 +65,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-7749293871c339a7c6910f03739b02b3.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-837c7d2894064223c5fe8cd064444c41.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-657ef4a57065a7712c3834c3aa131494.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-837c7d2894064223c5fe8cd064444c41.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2f4287910712a3e353d8894bffc53e46.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-9833fc7c8507d0d6431f8e67d9de2082.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2f4287910712a3e353d8894bffc53e46.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-cba7df458dd76d00bb75c2e3ea01b31b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-4b7a3651a0c15008b56ff6b437d29ce5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-cba7df458dd76d00bb75c2e3ea01b31b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -213,14 +213,24 @@ ul.task-list li input[type="checkbox"] {
     const setStyleSentinel = (alternate) => {
       const value = alternate ? "alternate" : "default";
       if (!isFileUrl()) {
-        window.localStorage.setItem("quarto-color-scheme", value);
+        try {
+          window.localStorage.setItem("quarto-color-scheme", value);
+        } catch (e) {
+          // The browser blocks site storage: keep the choice for this page view.
+          localAlternateSentinel = value;
+        }
       } else {
         localAlternateSentinel = value;
       }
     }
     const getColorSchemeSentinel = () => {
       if (!isFileUrl()) {
-        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        let storageValue = null;
+        try {
+          storageValue = window.localStorage.getItem("quarto-color-scheme");
+        } catch (e) {
+          // The browser blocks site storage: use the in-memory value.
+        }
         return storageValue != null ? storageValue : localAlternateSentinel;
       } else {
         return localAlternateSentinel;
@@ -270,7 +280,13 @@ ul.task-list li input[type="checkbox"] {
       window.dispatchEvent(new Event('resize'));
     };
     queryPrefersDark.addEventListener("change", e => {
-      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+      let storedScheme = null;
+      try {
+        storedScheme = window.localStorage.getItem("quarto-color-scheme");
+      } catch (e) {
+        // The browser blocks site storage: nothing is stored.
+      }
+      if(storedScheme !== null)
         return;
       const alternate = e.matches
       toggleColorMode(alternate);
@@ -332,7 +348,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../book/module-01-overview.html" class="sidebar-item-text sidebar-link active">
+            <a href="../book/module-01-overview.html" class="sidebar-item-text sidebar-link active" aria-current="page">
  <span class="menu-text" id="quarto-sidebar-section-1-label">Module 1: Getting Started</span></a>
             <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Module 1: Getting Started">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
@@ -584,7 +600,7 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link active" data-scroll-target="#learning-objectives">Learning Objectives</a></li>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link active" aria-current="location" data-scroll-target="#learning-objectives">Learning Objectives</a></li>
   <li><a href="#module-resources" id="toc-module-resources" class="nav-link" data-scroll-target="#module-resources">Module Resources</a>
   <ul class="collapse">
   <li><a href="#lecture" id="toc-lecture" class="nav-link" data-scroll-target="#lecture">Lecture</a></li>
@@ -769,7 +785,20 @@ ul.task-list li input[type="checkbox"] {
       }
       container.classList.add('quarto-color-scheme-toggle-container');
       container.appendChild(toggle);
-      window.document.body.appendChild(container);
+      // Keep focus and reading order aligned with the page layout: the skip
+      // link and any fixed site or notebook preview header come before the
+      // toggle.
+      const header = window.document.querySelector(
+        "body > #quarto-header, body > #quarto-embed-header",
+      );
+      const skipLink = window.document.querySelector("body > #quarto-skip-link");
+      if (header) {
+        header.after(container);
+      } else if (skipLink) {
+        skipLink.after(container);
+      } else {
+        window.document.body.prepend(container);
+      }
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -883,8 +912,14 @@ ul.task-list li input[type="checkbox"] {
           if (!link.classList.contains('no-external-icon')) {
           }
         }
-        if (opensNewContext(link)) {
-          describeNewWindow(link);
+      }
+      // Describe every link that opens a new tab, including the navigation
+      // links the selector above leaves without an external icon. Dropdown
+      // toggles open their menu instead of following the link.
+      var allLinks = (root || window.document).querySelectorAll('a[href]:not([data-bs-toggle="dropdown"])');
+      for (var j = 0; j < allLinks.length; j++) {
+        if (opensNewContext(allLinks[j])) {
+          describeNewWindow(allLinks[j]);
         }
       }
       };
